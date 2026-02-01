@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd1dc, #ffe6eb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 330px;
+    }
+
+    .rose {
+      font-size: 60px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 20px 0 30px;
+      color: #333;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 140px;
+    }
+
+    #yes {
+      padding: 8px 18px;
+      font-size: 14px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    #no {
+      position: absolute;
+      padding: 22px 45px;
+      font-size: 22px;
+      background: #ddd;
+      border-radius: 40px;
+      border: none;
+      cursor: not-allowed;
+      left: 160px;
+      top: 50px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #888;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="rose">🌹</div>
+
+    <h1>Cutie Divya will you be Pandu's Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="location.href='yes.html'">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div class="hint">Try saying No 😜</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const container = document.querySelector(".buttons");
+
+    container.addEventListener("mousemove", (e) => {
+      const noRect = noBtn.getBoundingClientRect();
+      const contRect = container.getBoundingClientRect();
+
+      const dist = Math.hypot(
+        e.clientX - (noRect.left + noRect.width / 2),
+        e.clientY - (noRect.top + noRect.height / 2)
+      );
+
+      if (dist < 80) {
+        const maxX = contRect.width - noRect.width;
+        const maxY = contRect.height - noRect.height;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+      }
+    });
+  </script>
+
+</body>
+</html>
